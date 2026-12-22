@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { siteSchemas } from "@/lib/jsonld";
 import { siteConfig, absoluteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -36,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <JsonLd data={siteSchemas()} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
