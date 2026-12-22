@@ -1,40 +1,40 @@
 # LIVE handoff: Discover Kiribati
-Updated 2026-10-20. Branch claude/optimistic-franklin-g1xbdy, PR #1 (draft) -> main.
+Updated 2026-12-22. Branch claude/optimistic-franklin-g1xbdy, PR #1 (draft) -> main.
 
 ## Goal
 Take uploaded Next.js 16 static site (tourism magazine + business directory, MainKT Enterprise, Cloudflare Pages) from demo to launchable. User asked for review, then Phases 1-3 of roadmap; "best choices for the product".
 
 ## Next steps
-1. Get a preview live: Netlify project `discover-kiribati-preview` (site id 80dfd154-77d1-41b7-b578-cc045cb416f2) exists, EMPTY, no deploy. User must either link GitHub repo in Netlify UI (prod branch = PR branch) or allow *.netlify.app + netlify.com in env Network access, then rerun `npx @netlify/mcp deploy` (get fresh command via Netlify deploy-site tool; token expires, not stored).
-2. Phase 4 (not started): JSON-LD, sitemap lastModified, OG image, URL-synced explore filters, image pipeline (sharp, srcset), Gilbertese i18n (/en,/gil), a11y (menu Esc/focus), Vitest+Playwright, Lighthouse CI.
-3. Business form endpoint (replace mailto): Cloudflare Pages Function + Turnstile. BLOCKED on owner: where submissions go, email/storage provider, Turnstile key.
-4. Update PR body if scope changes; PR currently describes 3 commits (netlify.toml commit 733d6cd not mentioned).
+1. Live preview: Netlify project `discover-kiribati-preview` (site id 80dfd154-77d1-41b7-b578-cc045cb416f2) exists, EMPTY. Sandbox still 403s api.netlify.com, netlify-mcp.netlify.app, *.netlify.app. User must allow netlify.com + *.netlify.app in env Network access (then fetch fresh deploy command via Netlify deploy-site tool; token not stored) OR link GitHub repo in Netlify UI (prod branch = PR branch).
+2. Offered, awaiting answer: `npm audit fix` for dev-only findings (9: cross-spawn critical = Windows-only, dev tooling).
+3. Phase 4 (not started): JSON-LD, sitemap lastModified, OG image, URL-synced explore filters, image pipeline, Gilbertese i18n, a11y (menu Esc/focus), Vitest+Playwright, Lighthouse CI.
+4. Business form endpoint (replace mailto): Pages Function + Turnstile. BLOCKED on owner: recipient, email provider, Turnstile key.
+5. PR #1 body stale: omits netlify.toml commit and Next upgrade.
 
 ## State
-- Pushed commits: baseline import 3a5ed38, launch safety 1011dbf, content system 6ec7a56, netlify.toml 733d6cd. CI `verify` (lint,typecheck,build) green on 6ec7a56; PR mergeable, 0 review comments.
-- main = empty root commit 1583459 (created because repo had none); branch was rebased/force-pushed once onto it.
-- Local: lint/typecheck/build pass; `npm run validate` OK (8 biz, 5 dest, 3 exp, 3 art, 0 partners).
+- Pushed: 3a5ed38 baseline, 1011dbf launch safety, 6ec7a56 content system+CMS, 733d6cd netlify.toml, 1ea3329 handoff, 5be9b58 Next 16.4.2 -> 16.5.3 (+eslint-config-next).
+- After upgrade: lint, typecheck, build (37 pages) pass; `npm audit --omit=dev` = 0 vulns. CI on 5be9b58 not yet seen.
+- main = empty root commit 1583459.
+- User asked "show me the website": delivered 5 local screenshots (home, explore, South Tarawa, business, mobile home) from `out/` served locally; demo content/placeholder gradients. Nothing published.
 
 ## Decisions + why
-- Static export kept; form endpoint can use Pages Functions without leaving Pages (README claim of needing Workers was too strong).
-- Content -> content/<collection>/<slug>.json + Zod validator (scripts/validate-content.ts, prebuild) so non-coders edit via Decap CMS (/admin, editorial_workflow = PRs) and bad edits fail the build.
-- `island` string -> `destination` slug ref; fixed real bug (Kiritimati biz missing from its destination page).
-- Launch guard only enforces when LAUNCH_CHECK=1 (Cloudflare prod env) so previews still build.
-- Article body kept string[] (MDX deferred: build complexity, CMS-unfriendly).
-- Per-collection defaults in lib/content.ts because CMS omits empty fields.
-- Stacked all phases on the one PR branch (session only allows that branch).
+- Static export kept; Pages Functions can host form endpoint.
+- Content = content/<collection>/<slug>.json + Zod validator (prebuild) so non-coders edit via Decap CMS (/admin, editorial_workflow = PRs).
+- Launch guard enforces only when LAUNCH_CHECK=1 so previews still build.
+- Upgraded within ^16 only (latest stable 16.5.3); no code changes needed.
+- Left dev-audit findings alone to keep upgrade commit minimal.
 
 ## Gotchas
-- No real domain/emails: lib/config.ts placeholders; `LAUNCH_CHECK=1 npm run check-launch` lists blockers (7 items).
-- OAuth for CMS needs GitHub OAuth App + Cloudflare secrets GITHUB_CLIENT_ID/SECRET (callback /api/callback). Untested with real GitHub; only mocked + login screen in Chromium.
-- unpkg.com and Netlify hosts blocked by sandbox network policy; Decap tested from npm-packed local copy.
-- public/_headers uses Cloudflare-only `! Content-Security-Policy` detach for /admin; Netlify may ignore/warn.
-- Dev notices shown unless NEXT_PUBLIC_LAUNCH_MODE=production; previews show demo content.
-- Never `pkill -f` a pattern contained in own command line (killed shell once).
-- Stop hook wants this file committed alone: git add .handoff/LIVE.md only.
+- Placeholder domain/emails in lib/config.ts; `LAUNCH_CHECK=1 npm run check-launch` lists 7 blockers.
+- CMS OAuth needs GitHub OAuth App + Cloudflare secrets GITHUB_CLIENT_ID/SECRET; untested with real GitHub.
+- public/_headers `! Content-Security-Policy` is Cloudflare-only; Netlify may ignore.
+- Dev notices show unless NEXT_PUBLIC_LAUNCH_MODE=production.
+- PreToolUse hook: max 10 chained statements / 500 chars per Bash cmd; no inline node/python scripts. Use scratchpad files (commit msg via git commit -F).
+- Never `pkill -f` a pattern in own command line; kill by PID.
+- Stop hook wants this file committed alone.
 
 ## Open questions
-- Hosting: Cloudflare Pages (README) vs Netlify (preview)? Real domain?
-- Who receives business submissions; which email provider?
-- Merge PR #1 now or after owner review? Set main as default branch?
-- Native Gilbertese reviewer available?
+- Hosting: Cloudflare Pages vs Netlify? Real domain?
+- Who receives submissions; email provider?
+- Merge PR #1 now or after owner review? main as default branch?
+- Native Gilbertese reviewer?
