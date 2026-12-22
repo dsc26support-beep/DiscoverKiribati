@@ -17,4 +17,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
+      # Fails on accessibility / best-practices below 0.9; SEO and performance
+      # only warn (demo pages are deliberately noindex). Reports stay on the
+      # runner; nothing is uploaded anywhere.
+      - run: npx --yes @lhci/cli@0.14.0 autorun
