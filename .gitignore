@@ -32,3 +32,5 @@ next-env.d.ts
 # netlify
 .netlify
 .lighthouseci
+test-results
+playwright-report
