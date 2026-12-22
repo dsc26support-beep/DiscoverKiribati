@@ -2,7 +2,7 @@
   "name": "discover-kiribati",
   "version": "0.1.0",
   "private": true,
-  "description": "Discover Kiribati \u2014 independent tourism magazine, business directory and affiliate platform, operated by MainKT Enterprise.",
+  "description": "Discover Kiribati — independent tourism magazine, business directory and affiliate platform, operated by MainKT Enterprise.",
   "scripts": {
     "dev": "next dev",
     "prebuild": "npm run validate && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-launch.ts",
@@ -13,7 +13,7 @@
     "validate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/validate-content.ts"
   },
   "dependencies": {
-    "next": "^16.4.2",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -23,7 +23,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.2",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.30",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
