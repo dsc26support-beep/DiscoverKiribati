@@ -3,46 +3,58 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { categoryLabels } from "@/lib/labels";
+import {
+  buildQueryString,
+  defaultFilters,
+  filterBusinesses,
+  hasActiveFilters as anyFilterActive,
+  parseFilters,
+  type ExploreFilters,
+} from "@/lib/explore";
 import type { Business, BusinessCategory } from "@/lib/types";
 import BusinessCard from "@/components/BusinessCard";
 import EmptyState from "@/components/EmptyState";
 
 const categories = Object.keys(categoryLabels) as BusinessCategory[];
 
-export default function ExploreDirectory({ businesses }: { businesses: Business[] }) {
+export default function ExploreDirectory({
+  businesses,
+}: {
+  businesses: Business[];
+}) {
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [category, setCategory] = useState<BusinessCategory | "all">(
-    (searchParams.get("category") as BusinessCategory) || "all"
-  );
-  const [island, setIsland] = useState("all");
 
   const islands = useMemo(
     () => Array.from(new Set(businesses.map((b) => b.island))).sort(),
-    [businesses]
+    [businesses],
   );
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return businesses.filter((b) => {
-      const matchesQuery =
-        q.length === 0 ||
-        b.name.toLowerCase().includes(q) ||
-        b.shortDescription.toLowerCase().includes(q) ||
-        b.island.toLowerCase().includes(q) ||
-        categoryLabels[b.category].toLowerCase().includes(q);
-      const matchesCategory = category === "all" || b.category === category;
-      const matchesIsland = island === "all" || b.island === island;
-      return matchesQuery && matchesCategory && matchesIsland;
-    });
-  }, [businesses, query, category, island]);
+  // Filters start from the URL so a shared link reproduces the same view.
+  const [filters, setFilters] = useState<ExploreFilters>(() =>
+    parseFilters(searchParams, islands),
+  );
+  const { query, category, island } = filters;
 
-  const hasActiveFilters = query.length > 0 || category !== "all" || island !== "all";
+  const results = useMemo(
+    () => filterBusinesses(businesses, filters),
+    [businesses, filters],
+  );
+
+  const hasActiveFilters = anyFilterActive(filters);
+
+  // Every change also rewrites the address bar (replace, not push, so the
+  // back button still leaves the page rather than stepping through keystrokes).
+  function update(next: ExploreFilters) {
+    setFilters(next);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${buildQueryString(next)}`,
+    );
+  }
 
   function clearFilters() {
-    setQuery("");
-    setCategory("all");
-    setIsland("all");
+    update(defaultFilters);
   }
 
   return (
@@ -55,7 +67,7 @@ export default function ExploreDirectory({ businesses }: { businesses: Business[
           id="explore-search"
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => update({ ...filters, query: e.target.value })}
           placeholder="Search by name, keyword, or location…"
           className="w-full min-w-[220px] flex-1 rounded-full border border-grey/30 px-5 py-3 text-sm focus:border-lagoon focus:outline-none sm:w-auto"
         />
@@ -66,7 +78,12 @@ export default function ExploreDirectory({ businesses }: { businesses: Business[
         <select
           id="explore-category"
           value={category}
-          onChange={(e) => setCategory(e.target.value as BusinessCategory | "all")}
+          onChange={(e) =>
+            update({
+              ...filters,
+              category: e.target.value as BusinessCategory | "all",
+            })
+          }
           className="rounded-full border border-grey/30 px-4 py-3 text-sm focus:border-lagoon focus:outline-none"
         >
           <option value="all">All categories</option>
@@ -83,7 +100,7 @@ export default function ExploreDirectory({ businesses }: { businesses: Business[
         <select
           id="explore-island"
           value={island}
-          onChange={(e) => setIsland(e.target.value)}
+          onChange={(e) => update({ ...filters, island: e.target.value })}
           className="rounded-full border border-grey/30 px-4 py-3 text-sm focus:border-lagoon focus:outline-none"
         >
           <option value="all">All islands</option>

@@ -17,4 +17,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
+      # Browser tests against the exported site (out/), served by
+      # scripts/serve-out.mjs. Installs Playwright's own Chromium.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # Fails on accessibility / best-practices below 0.9; SEO and performance
+      # only warn (demo pages are deliberately noindex). Reports stay on the
+      # runner; nothing is uploaded anywhere.
+      - run: npx --yes @lhci/cli@0.14.0 autorun

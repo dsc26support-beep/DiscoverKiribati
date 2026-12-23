@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import DisclosureLabel from "@/components/DisclosureLabel";
+import JsonLd from "@/components/JsonLd";
+import { articleSchema } from "@/lib/jsonld";
 import { articles, getArticleBySlug } from "@/data/articles";
 import { articleCategoryLabels } from "@/lib/labels";
 import { noIndexUnless } from "@/lib/seo";
@@ -37,15 +39,25 @@ export default async function ArticleDetailPage({
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Journal", href: "/journal" }, { label: article.title }]} />
+      <JsonLd data={articleSchema(article)} />
+      <Breadcrumbs
+        items={[
+          { label: "Journal", href: "/journal" },
+          { label: article.title },
+        ]}
+      />
       <article className="container-prose py-10 sm:py-14">
         {article.publishedStatus === "sample" && (
           <div className="mb-3">
             <DisclosureLabel kind="sample" />
           </div>
         )}
-        <p className="label-caps text-lagoon">{articleCategoryLabels[article.category]}</p>
-        <h1 className="mt-1 font-display text-3xl text-ocean sm:text-4xl">{article.title}</h1>
+        <p className="label-caps text-lagoon">
+          {articleCategoryLabels[article.category]}
+        </p>
+        <h1 className="mt-1 font-display text-3xl text-ocean sm:text-4xl">
+          {article.title}
+        </h1>
 
         <PlaceholderImage
           label={`${article.title} — photography needed`}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/config";
@@ -16,8 +16,32 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // The menu remembers which page it was opened on, so it counts as closed as
+  // soon as the page changes (back/forward, in-page links) with no effect needed.
+  const [openedOn, setOpenedOn] = useState<string | null>(null);
+  const open = openedOn !== null && openedOn === pathname;
+
+  function setOpen(next: boolean | ((current: boolean) => boolean)) {
+    const value = typeof next === "function" ? next(open) : next;
+    setOpenedOn(value ? pathname : null);
+  }
+
+  // Esc closes the open menu and hands focus back to the toggle button, so
+  // keyboard users are not left on a link that has just disappeared.
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpenedOn(null);
+        toggleRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-grey/15 bg-warm-white/95 backdrop-blur">
@@ -32,7 +56,8 @@ export default function Header() {
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-6">
             {navLinks.map((link) => {
-              const active = pathname === link.href || pathname?.startsWith(`${link.href}/`);
+              const active =
+                pathname === link.href || pathname?.startsWith(`${link.href}/`);
               return (
                 <li key={link.href}>
                   <Link
@@ -60,6 +85,7 @@ export default function Header() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
@@ -86,7 +112,11 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Primary mobile" className="border-t border-grey/15 lg:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Primary mobile"
+          className="border-t border-grey/15 lg:hidden"
+        >
           <ul className="container-wide flex flex-col gap-1 py-3">
             {navLinks.map((link) => (
               <li key={link.href}>
