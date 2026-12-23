@@ -1,40 +1,36 @@
 # LIVE handoff: Discover Kiribati
-Updated 2026-12-23. PR #1 and PR #2 MERGED into main (head ac696be). Work branch claude/optimistic-franklin-g1xbdy has no open PR.
+Updated 2026-12-23. PR #1 and PR #2 MERGED into main (head ac696be). Work branch claude/optimistic-franklin-g1xbdy has no open PR. Fuller detail: .handoff/20261223-0335-cloudflare-pages-deploy.md
 
 ## Goal
-Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise, Cloudflare Pages) from demo to launchable. Phase 4 part 1 merged; rest blocked on owner. User wants the website link viewable publicly ("Make it public").
+Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise) from demo to launchable. Current ask: a PUBLIC link. Netlify preview is login-walled, so moving to Cloudflare Pages (documented host).
 
 ## Next steps
-1. Netlify preview http://discover-kiribati-preview.netlify.app still returns 401 (redirects to app.netlify.com/edge-access). Could NOT make it public: project reports no password/SSO, but update-visitor-access-controls returns 422 for both attempts (all-projects and non-production-projects). User asked to check Netlify dashboard: Project configuration > Access & security > Visitor access, and Team settings for a default protection. Asked: "I'll check Netlify" vs "Try another host" (no answer yet). After they change it, curl pages (expect 200) and report.
-2. If user picks another host: Cloudflare Pages is the documented target (needs their account/credentials; no tool access verified).
-3. Preview is a ONE-OFF upload of main. Keep current: link GitHub repo in Netlify UI, or redeploy via Netlify deploy-site tool.
-4. Owner: switch GitHub default branch to `main` (Settings > Branches); this session's proxy 403s repo settings writes (do not route around). CMS targets `main`.
-5. Phase 4 left: Gilbertese i18n (needs native reviewer), image pipeline (needs real photos + credit/licence).
-6. Business form endpoint (replace mailto): Pages Function + Turnstile. BLOCKED on owner: recipient, provider, Turnstile key.
-7. Owner: real domain + contact emails, Cloudflare env vars (NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_LAUNCH_MODE, LAUNCH_CHECK), GitHub OAuth App for CMS.
-8. New work: fast-forward branch to origin/main, draft PR, subscribe.
+1. Waiting on user: asked "connect repo in Cloudflare instead of token?" (buttons: Connect repo / Check token again). Do not assume.
+2. Token route: user saved a CF token 2x (secret "Cloudflare Pages deploy token" for api.cloudflare.com, only one listed); both tests, incl. 2 min after save, give 6111 "Invalid format for Authorization header". Likely bad value (Bearer prefix/quotes/spaces, Global key, Account ID, truncated). Retest: curl https://api.cloudflare.com/client/v4/user/tokens/verify (no header of my own). If success:true -> deploy.
+3. Deploy (scratch script, delete after): NODE_USE_ENV_PROXY=1, CLOUDFLARE_API_TOKEN=<40-char dummy>, CLOUDFLARE_ACCOUNT_ID=be47c64b6c7f8bd288614f7a0c3c626a, `npx -y wrangler@4 pages deploy out --project-name discover-kiribati --branch main --commit-dirty=true`. Build first if out/ missing (`npm run build`, 37 pages).
+4. Git route (no token): user connects dsc26support-beep/DiscoverKiribati in CF Pages: prod branch main, build `npm run build`, output `out`, NODE_VERSION=22. May need a NEW Git project (direct-upload project can't switch to Git); then empty `discover-kiribati` can be deleted. Then verify pages 200 and report link.
+5. Netlify: preview http://discover-kiribati-preview.netlify.app returns 401; API access-control update returns 422; user must disable protection in Netlify UI (Project config > Access & security) or ignore.
+6. Owner-side still: GitHub default branch -> main; real domain/emails; CMS OAuth secrets (GitHub OAuth App + CF secrets); business-form endpoint; Gilbertese reviewer; real photos.
 
 ## State
-- Netlify project discover-kiribati-preview (site id 80dfd154-77d1-41b7-b578-cc045cb416f2), deploy 6b2b384c... ready. Never viewed by me (behind login). Plan nf_team_dev.
-- Env network allowlist (user-approved) now includes api.netlify.com, netlify-mcp.netlify.app, discover-kiribati-preview.netlify.app.
-- main has: launch guards, content system + Decap CMS, Next 16.5.3 (0 vulns), JSON-LD, sitemap lastmod, OG image, explore URL filters, menu Esc/focus, Vitest 20, Lighthouse CI, Playwright 9. CI green.
+- CF Pages project `discover-kiribati` exists, EMPTY (no deploy). Account be47c64b... also has unrelated fake-photo-checker: don't touch.
+- Fresh build in out/ (5.7M), not committed (gitignored).
+- Env allowlist (user-approved): api.netlify.com, netlify-mcp.netlify.app, discover-kiribati-preview.netlify.app. api.cloudflare.com reachable via the saved credential.
 
 ## Decisions + why
-- Merge commits; merges only on explicit user ask.
-- Did not bypass/guess around Netlify protection after 422; reported instead and gave manual steps.
-- Making preview public exposes demo content; home page indexable (only demo/sample detail pages noindex): user knows and chose public.
-- Deploy token signed + short-lived: scratch script outside repo, deleted after use; never commit.
+- wrangler for upload: MCP execute can't read local files; embedding 5.7M infeasible.
+- Dummy token must be 40-char shape; proxy overwrites Authorization.
+- Never bypass Netlify protection or guess at token; ask user. Merges only on explicit user ask; merge commits.
+- Public site holds demo content; home page indexable (only demo/sample detail pages noindex): user chose public.
 
 ## Gotchas
-- Node fetch ignores proxy: use NODE_USE_ENV_PROXY=1 (Node >=22.21). Never disable TLS/unset HTTPS_PROXY.
-- PreToolUse hook: max 10 chained statements, 500 chars/Bash cmd, no inline node/python. Use scratchpad files; commit msg via git commit -F.
-- Formatter hook reflows edited files; re-Read before multi-line Edit.
-- gh porcelain blocked; use gh api REST. Draft->ready: POST pulls/N/ccr/ready_for_review. Merge: PUT pulls/N/merge (pin sha).
-- Mutation-check new tests. Never `pkill -f`; kill by PID.
-- Placeholder domain/emails in lib/config.ts; `LAUNCH_CHECK=1 npm run check-launch` lists blockers.
-- Stop hook wants this file committed alone.
+- Node fetch ignores proxy: NODE_USE_ENV_PROXY=1. Never disable TLS/unset HTTPS_PROXY.
+- Hooks: Bash <=10 statements/500 chars/no inline node; use scratchpad scripts. Stop hook wants LIVE.md committed alone.
+- Never write tokens to files/commits. request_credential only.
+- functions/ (CMS OAuth) not uploaded by `pages deploy out`; CMS login won't work yet.
+- gh porcelain blocked; use gh api. Proxy 403s repo settings writes.
 
 ## Open questions
-- Why 401 despite no project-level protection (team default? plan limit?). 
-- Hosting: Cloudflare Pages vs Netlify? Real domain?
-- Who receives business submissions; email provider? Native Gilbertese reviewer?
+- Token re-save vs Git-connect in Cloudflare?
+- Keep or delete the Netlify project?
+- Hosting final: Cloudflare Pages vs Netlify? Real domain?
