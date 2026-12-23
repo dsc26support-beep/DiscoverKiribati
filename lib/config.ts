@@ -10,7 +10,8 @@
 export const siteConfig = {
   name: "Discover Kiribati",
   shortName: "Discover Kiribati",
-  tagline: "An independent guide to the islands, people and businesses of Kiribati",
+  tagline:
+    "An independent guide to the islands, people and businesses of Kiribati",
   operatedBy: "MainKT Enterprise",
 
   // PLACEHOLDER — the real production domain is not yet known. Set the
@@ -56,10 +57,18 @@ export const siteConfig = {
  * "production". `scripts/check-launch.ts` fails the build if placeholders
  * remain while LAUNCH_CHECK=1.
  */
-export const showDevNotices = process.env.NEXT_PUBLIC_LAUNCH_MODE !== "production";
+export const showDevNotices =
+  process.env.NEXT_PUBLIC_LAUNCH_MODE !== "production";
 
+/**
+ * Builds a full URL on the production domain. The site is exported with
+ * `trailingSlash: true`, so page URLs end in "/" (a URL without it is only a
+ * redirect). File URLs such as "/sitemap.xml" are left as they are.
+ */
 export function absoluteUrl(path: string): string {
   const base = siteConfig.productionDomain.replace(/\/$/, "");
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${clean}`;
+  const isFile = /\.[A-Za-z0-9]+$/.test(clean);
+  const canonical = isFile || clean.endsWith("/") ? clean : `${clean}/`;
+  return `${base}${canonical}`;
 }
