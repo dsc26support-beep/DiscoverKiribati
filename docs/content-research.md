@@ -21,6 +21,7 @@ price or opening hour was copied from anywhere.
 | 6 destinations (South Tarawa, North Tarawa, Abaiang, Butaritari, Kiritimati, Phoenix Islands) | live | yes |
 | 5 experiences | live (not sample) | yes |
 | 8 businesses (3 Kiritimati lodges, 5 Tarawa places to stay) | `draft` | **no** |
+| 5 businesses from Mwakete (see below) | `draft` | **no** |
 | 5 journal articles | `unpublished` | **no** |
 
 Drafts and unpublished articles are hidden by the data layer
@@ -44,6 +45,17 @@ no list. Publish them in the Content Manager when they have been checked.
   Fema Lodge appears on Expedia and Hotels.com; the other four (Betio Lodge,
   Mary's Motel, Tarawa Boutique Hotel, Dreamers Guest House) come from a
   single community travel guide with 2019-era prices. All are `unverified`.
+- **Mwakete businesses (5 drafts):** read on 25 December 2026 from Mwakete's own
+  public store list, the same read-only data its website shows every visitor
+  (store name, island, village, Mwakete's badge, and product names). Nei
+  Recharge (Abaiang), Betio General Store, Tenana Car Rentals, Burabonita
+  (South Tarawa) and Tekataake Restaurant (Abaiang) are listed, each linking to
+  its Mwakete store page. Left out on purpose: Tiritobwa Store (no island and no
+  products) and "Takoronga Police" (not a tourism business). **Phone and WhatsApp
+  numbers were not copied**: sellers agreed to show them on Mwakete, not on this
+  site. Mwakete's own "verified" and "recommended" badges are Mwakete's checks,
+  so they are described as that and do not make the listing verified here.
+  Status is `details-pending-confirmation`.
 - **Articles:** UK government foreign travel advice for Kiribati (updated
   2 December 2026); New Zealand SafeTravel (updated 28 July 2025); the
   Wikipedia articles above. Each article ends with its own source list.
