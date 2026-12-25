@@ -269,28 +269,30 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Journal preview */}
-        <section aria-labelledby="journal-heading">
-          <div className="flex items-end justify-between gap-4">
-            <h2
-              id="journal-heading"
-              className="font-display text-3xl text-ocean"
-            >
-              From the journal
-            </h2>
-            <Link
-              href="/journal"
-              className="text-sm font-semibold text-lagoon no-underline hover:text-ocean"
-            >
-              Visit the journal →
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {latestArticles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
-          </div>
-        </section>
+        {/* Journal preview: only when there are public articles to show */}
+        {latestArticles.length > 0 && (
+          <section aria-labelledby="journal-heading">
+            <div className="flex items-end justify-between gap-4">
+              <h2
+                id="journal-heading"
+                className="font-display text-3xl text-ocean"
+              >
+                From the journal
+              </h2>
+              <Link
+                href="/journal"
+                className="text-sm font-semibold text-lagoon no-underline hover:text-ocean"
+              >
+                Visit the journal →
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+              {latestArticles.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 15. Business listing invitation */}
         <section

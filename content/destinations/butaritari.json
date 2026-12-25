@@ -4,16 +4,20 @@
   "order": 4,
   "name": "Butaritari",
   "region": "Gilbert Islands",
-  "introduction": "Butaritari, in Kiribati's northern Gilbert Islands, is often described as one of the greenest and most fertile atolls in the country, with lush vegetation and a lagoon well known among sport-fishing visitors.",
-  "geography": "Unlike many thinner atolls, Butaritari has notably wide, fertile land areas, supporting dense coconut and breadfruit groves alongside its lagoon and reef systems.",
-  "practicalNotes": "Butaritari is a remote outer island; travel typically requires a domestic flight from Tarawa, and facilities for independent travellers are limited. Specialist sport-fishing operators sometimes arrange trips here — confirm directly with any operator before booking.",
-  "suggestedExperienceSlugs": [],
+  "introduction": "Butaritari is a lush atoll in the far north of the Gilbert Islands, the most fertile in the group, with good soils and heavy rain. Fighting between Japanese and American forces took place here in November 1943, when it was known as Makin, and wartime remains can still be seen. It also has traditional shrines, and the writer Robert Louis Stevenson stayed briefly here in 1889.",
+  "geography": "The atoll is roughly four-sided, about 30 kilometres across from east to west and about 15 kilometres north to south, with a land area of about 13.5 square kilometres. Nearly continuous islets line the south and southeast; the north side is mostly reef. The lagoon is deep and open to the ocean, and large ships can anchor in it. Typical rainfall is about 4 metres a year, roughly double that of Tarawa, so the island is heavily vegetated. Butaritari had 3,224 people at the 2015 census. Makin, a separate small atoll, is a few kilometres to the northeast.",
+  "practicalNotes": "Butaritari is remote, and getting here takes planning. Life is rural and centred on family, the church and the maneaba (meeting house). Dress conservatively: casual wear, with skirts or shorts that cover the knees. Visits to cultural sites are normally escorted, and you should expect to arrange activities through your host. If you visit the traditional shrines at Kuma village, it is customary to take a small gift; ask your host what is appropriate. Do not enter shrines or take photographs without asking.",
+  "suggestedExperienceSlugs": [
+    "butaritari-wwii-sites-and-shrines"
+  ],
   "nearbyDestinationSlugs": [
     "abaiang"
   ],
   "needsVerification": [
-    "Current flight schedule and any lodging available to independent travellers.",
-    "Which, if any, licensed tour or fishing operators currently run trips to Butaritari."
+    "How to get to Butaritari: current flights and boats, how often they run, and fares.",
+    "Places to stay and eat, and how to book them: none has been confirmed.",
+    "Exactly which wartime sites and shrines can be visited, and who arranges escorted visits.",
+    "What gifts, if any, are appropriate at shrines today."
   ],
   "image": null
 }

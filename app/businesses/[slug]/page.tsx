@@ -10,9 +10,10 @@ import { businesses, getBusinessBySlug } from "@/data/businesses";
 import { categoryLabels, verificationLabels } from "@/lib/labels";
 import { safeExternalUrl } from "@/lib/url";
 import { noIndexUnless } from "@/lib/seo";
+import { slugParams } from "@/lib/staticParams";
 
 export function generateStaticParams() {
-  return businesses.map((b) => ({ slug: b.slug }));
+  return slugParams(businesses);
 }
 
 export async function generateMetadata({
@@ -22,7 +23,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const business = getBusinessBySlug(slug);
-  if (!business) return {};
+  // The placeholder page for "no public listings" must stay out of search.
+  if (!business) return { robots: { index: false, follow: false } };
   return {
     title: business.name,
     description: business.shortDescription,

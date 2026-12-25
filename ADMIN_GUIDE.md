@@ -21,7 +21,7 @@ Advanced users can also edit the files directly in `content/<collection>/<slug>.
 2. Fill in the form. Only enter what the business actually told you:
    - **ID**: a short unique code, e.g. `b9`. **Web address name**: lowercase with hyphens, e.g. `my-guesthouse`. **Display order**: a number (lowest shows first).
    - **Island / destination**: pick from the list.
-   - **Listing status**: `Draft` while you review, `Published` when ready. (`Demo` is for sample data only.)
+   - **Listing status**: `Draft` while you review, `Published` when ready. (`Demo` is for sample data only.) A `Draft` listing is completely hidden from visitors: it has no page and appears in no list or search. The same goes for a journal article set to `Unpublished`.
    - **Verification status** — be honest:
      - *Information supplied by business* — they gave you the details.
      - *Details pending confirmation* — something is still unconfirmed.

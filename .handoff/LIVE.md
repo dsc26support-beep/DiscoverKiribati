@@ -1,32 +1,32 @@
 # LIVE handoff: Discover Kiribati
-Updated 2026-12-25. main = 3ddc397 (PRs #1-#8 merged). Branch claude/hero-user-footage, PR #9 (draft) -> main, subscribed. Awaiting CI + user ok to merge.
+Updated 2026-12-25. main = be6cbbb (PRs #1-#9 merged; hero footage LIVE). Branch claude/content-research, PR #10 (draft) -> main, subscribed. Awaiting CI + user ok to merge.
 
 ## Goal
-Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise) from demo to launchable. Site LIVE. Current: user's own hero footage (PR #9), then research+write content: businesses, destinations, experiences, journal articles.
+Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise) from demo to launchable. Site LIVE. Current: researched content (PR #10).
 
 ## Next steps
-1. PR #9: user answered "Yes, I have permission" for the 3 photos (their statement; I can't verify). I set heroFootage.cleared=true (credit null), draft notice only shows when cleared=false, PR body updated. Asked "merge PR #9 once CI is green?" (no answer yet). Do NOT merge without explicit yes ("Merge when green" = yes). Procedure: POST pulls/9/ccr/ready_for_review, PUT pulls/9/merge (merge_method=merge, pin head sha), unsubscribe; then check live site.
-2. If user gives a credit line: set heroFootage.credit in lib/config.ts (shows "Hero photographs: ...").
-3. User iPhone test of hero still not reported (range fix live; Safari NOT verified by me). Footage is 720p draft: soft on phones; higher-res original would fix.
-4. Then content phase (confirm sources first): real verifiable facts only; unverified -> "needs verification"; never invent phones/prices/hours. Content: content/<collection>/<slug>.json (Zod, scripts/validate-content.ts). Network allowlisted: research may be limited, say so.
-5. Open: CMS /admin/ retest by user (real login+save unverified); owner-side: domain, remove unused CF token secret, delete Netlify preview, business form provider+Turnstile, Gilbertese i18n. Don't start unasked.
+1. PR #10: asked "merge PR #10 once CI is green?" (no answer yet). Do NOT merge without explicit yes ("Merge when green" = yes). Procedure: POST pulls/10/ccr/ready_for_review, PUT pulls/10/merge (merge_method=merge, pin head sha), unsubscribe; then check live /destinations/ etc.
+2. After merge, user reviews hidden drafts in https://discover-kiribati-site.pages.dev/admin/ and publishes only after checking (businesses need owner confirmation; respectful-travel article needs an I-Kiribati reviewer).
+3. User iPhone test of hero still unreported (Safari scrubbing NOT verified by me). Footage is 720p draft, soft on phones. Credit line for hero photos not given (user said they have permission; heroFootage.cleared=true).
+4. Still open: Mwakete sellers (real consenting businesses) would be the best source for business listings: ask user for an export (names, island, category, description, contact they want published); I added mwakete.com to the env allowlist but its data is in a private Firebase app: don't probe it.
+5. Owner-side: domain (NEXT_PUBLIC_SITE_URL + OAuth callback), real contact emails done (admin@mwakete.com), CMS /admin/ login retest, remove unused CF token secret, delete Netlify preview, business form provider+Turnstile, Gilbertese i18n, photos with credit+licence. Don't start unasked.
 
 ## State
-- LIVE https://discover-kiribati-site.pages.dev (CF Pages, prod main): still shows earlier generated illustrated film until PR #9 merges. Official email admin@mwakete.com live (PR #8). Video range support via functions/media/video/[[path]].ts live (PR #7).
+- PR #10: 6 destinations + 5 experiences live on merge; 8 business drafts (3 Kiritimati lodges, 5 Tarawa stays; unverified, no contacts/prices) and 5 articles (unpublished) hidden. Sources + checklist in docs/content-research.md. 53 unit + 19 e2e pass.
+- Bugs fixed in PR #10: (a) drafts/unpublished were VISIBLE on the site despite CMS label "not public": now filtered in data/businesses.ts + data/articles.ts; (b) static export fails when a collection has no public items: lib/staticParams.ts placeholder (noindex). Journal empty state; home hides journal preview when empty; experiences/journal intros only mention "sample" when samples shown.
+- Env: this session is on personal env "DiscoverKiribati" (env_01FLXSad9u5PU8DSru9SPrh1) allowing visitkiribati.* (useless: domain redirects to unrelated Spanish site), en.wikipedia.org, en.wikivoyage.org, www.cia.gov, whc.unesco.org, www.smartraveller.gov.au, www.safetravel.govt.nz, www.gov.uk, travel.state.gov, mwakete.com, discover-kiribati-site.pages.dev. Wikipedia API rate-limits hard: 1 request / 25s.
+- Live: official email admin@mwakete.com; hero = user's photo slideshow; video range support live.
 - CLAUDE.md: ALWAYS numbered steps + exact links; never ask for secrets in chat.
-- PR #9: tools/hero-film/encode-footage.sh (trim 11s, all-intra, phone crop x: fish 745, market 800, beach 330; landscape 8.0MB, phone 4.6MB); caption 2 "Life shaped by the ocean"; check-launch no longer blocks on hero. 46 unit + 14 e2e pass; scroll test ok desktop+phone.
-- Source upload: /root/.claude/uploads/942ac17e-a87e-5470-9163-7d71570a4153/6f1b4cdd-kiribati-hero-draft.mp4 (1280x720, 30fps, 12s; not committed).
-- Launch still blocked by: site domain, NEXT_PUBLIC_LAUNCH_MODE, demo businesses/sample experiences/articles.
 
 ## Decisions + why
-- Footage = photos of real people incl. children, unknown source: asked rights first; held merge; added honest notice + launch guard. User confirmed permission, so cleared. Removed false "generated artwork" claim.
+- Research used web search + gov travel advice (UK FCDO updated 2 Dec 2026; includes El Nino 2026-27 warning). No business phones/emails/prices invented or copied.
 - Merges only on explicit user ask; merge commits pinned to head sha.
 
 ## Gotchas
 - Node fetch ignores proxy: NODE_USE_ENV_PROXY=1. Never disable TLS/unset HTTPS_PROXY.
-- Hooks: Bash <=10 separators/500 chars/no inline node: scratchpad scripts (/tmp/claude-0/s/410074894301/scratchpad/hero) + git commit -F. Stop hook wants LIVE.md committed alone.
+- Hooks: Bash <=10 separators/500 chars/no inline node: scratchpad scripts (/tmp/claude-0/s/410074894301/scratchpad/hero, .../sources) + git commit -F. Stop hook wants LIVE.md committed alone. Run Bash from repo root (a cwd inside content/ made a hook write a stray .handoff snapshot there; removed).
+- ruff lints scratchpad .py files (use frozenset/ClassVar, with-open).
 - gh porcelain blocked; use gh api. New container: npm ci; ffmpeg via apt.
-- Pre-existing, untouched: contrast on older Home labels; Explore CLS 0.386.
 
 ## Open questions
-- Merge PR #9? Credit line wanted? Hero on user's iPhone? CMS login ok? Real domain?
+- Merge PR #10? Mwakete export for real business listings? Hero on iPhone? Credit line? Real domain?

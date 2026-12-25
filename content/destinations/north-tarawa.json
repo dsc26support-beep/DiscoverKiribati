@@ -4,17 +4,21 @@
   "order": 2,
   "name": "North Tarawa",
   "region": "Gilbert Islands",
-  "introduction": "North Tarawa is the quieter, less developed half of Tarawa atoll — a string of villages connected mostly by reef flats and causeways rather than paved roads, offering a slower pace than the capital area to its south.",
-  "geography": "Separated from South Tarawa by a natural channel, North Tarawa retains a more traditional, village-based way of life, with coconut groves, mangroves, and small settlements along the lagoon shore.",
-  "practicalNotes": "Travel between South and North Tarawa is typically by boat across the channel, or on foot across the reef flat at low tide with a local guide. Plan around tides and confirm transport locally.",
-  "suggestedExperienceSlugs": [],
+  "introduction": "North Tarawa is the quieter half of Tarawa Atoll. It is a string of islets, about 6,600 people in 14 villages at the 2015 census, where life still follows a traditional, subsistence pattern. It is only a short trip from the capital but feels very different. It also has a place in Kiribati's creation stories: the tree of life is said to have been planted at Buariki village, at the northern tip.",
+  "geography": "North Tarawa runs from Buariki in the north to Buota in the south and has a land area of about 15 square kilometres. Buota has been joined to South Tarawa by a bridge since 1995. The road ends at the channel between Buota and Abatao, which can be walked across at low tide. Further north, Abaokoro is the main service centre, with the island council offices, a junior secondary school and the main medical centre. The Nooto-North Tarawa Conservation Area, about 10 square kilometres including marine zones, is a Ramsar Wetland of International Importance.",
+  "practicalNotes": "There are regular ferries from South Tarawa to the main villages of North Tarawa, and boats can be chartered. The island council runs a guest house at Abaokoro that is basic but welcomes tourists, and there are some independent homestays and lodges. Facilities are simple, so bring cash, water and any medicines you need. Visit villages as a guest: ask permission, dress modestly and follow your host's lead. Tides matter here, both for walking the channel and for boat timetables.",
+  "suggestedExperienceSlugs": [
+    "north-tarawa-day-trip"
+  ],
   "nearbyDestinationSlugs": [
     "south-tarawa",
     "abaiang"
   ],
   "needsVerification": [
-    "Current boat transfer options and typical crossing times.",
-    "Accommodation availability, if any, on North Tarawa itself."
+    "Current ferry timetable and fares from South Tarawa.",
+    "Whether the island council guest house and the homestays are open, their prices, and how to book them.",
+    "Safe tide times for walking the Buota to Abatao channel.",
+    "Rules and access arrangements for the Nooto-North Tarawa Conservation Area."
   ],
   "image": null
 }

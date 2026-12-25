@@ -4,20 +4,22 @@
   "order": 1,
   "name": "South Tarawa",
   "region": "Gilbert Islands",
-  "introduction": "South Tarawa is Kiribati's capital area and the country's main hub — a narrow, densely settled chain of islets connected by causeways, home to government offices, the international airport, and most of the country's shops, guesthouses and services.",
-  "geography": "A thin arc of reef islets enclosing a lagoon, South Tarawa stretches from Betio in the west to Tanaea in the east. Its narrowness means the ocean side and lagoon side are often only a short walk apart.",
-  "practicalNotes": "Most visitors arrive and begin their trip here, since Bonriki International Airport is on South Tarawa. Getting to other islands typically means a connecting flight or boat — confirm current options with an airline, shipping operator, or the Kiribati Tourism Authority before booking.",
+  "introduction": "South Tarawa is the capital and hub of Kiribati. A chain of islets joined by causeways, it holds most of the country's government offices, shops and services, and more than half of its people. Most visitors arrive here. It is also where the Battle of Tarawa was fought in November 1943, and many wartime remains can still be seen at Betio, at the western end.",
+  "geography": "South Tarawa is a long, narrow string of islets on the southern rim of Tarawa Atoll, between the lagoon to the north and the open Pacific to the south. The islets, from Betio in the west to Bonriki and Tanaea in the east, are now joined by causeways and a main road. Most of the land is less than 3 metres above sea level and, on average, only about 450 metres wide, so lagoon and ocean are often a short walk apart. The land area is roughly 16 square kilometres, and about 63,000 people lived here at the 2020 census, so it is very densely settled.",
+  "practicalNotes": "Most international visitors fly into Bonriki airport on South Tarawa. There are ATMs at the Bank of Kiribati and ANZ branches in Betio, Bairiki and Bikenibeu, but very few places accept credit cards, so bring cash. Do not swim in the lagoon along South Tarawa: the UK government advises it is highly polluted. UK government advice also says not to eat local shellfish or lagoon fish on Tarawa, to drink only boiled or bottled water, and to take care of stray dogs, especially on the beach. Sea swimming can be dangerous because of strong rip currents. Minibuses can be overloaded and roads are poor. Medical facilities at the main hospital are modest; the emergency ambulance number is 994. Fresh water is limited, so use it sparingly.",
   "suggestedExperienceSlugs": [
-    "lagoon-canoe-paddle",
-    "betio-ww2-heritage-walk"
+    "betio-wwii-battlefield-visit"
   ],
   "nearbyDestinationSlugs": [
     "north-tarawa",
     "abaiang"
   ],
   "needsVerification": [
-    "Current domestic flight and ferry schedules to other islands.",
-    "Any entry or movement restrictions that may apply to visitors."
+    "Current international and domestic flight schedules, and which airlines serve Bonriki.",
+    "Current ferry and speedboat services to North Tarawa and Abaiang.",
+    "Current opening times and access rules for the wartime sites at Betio and the Kiribati cultural museum.",
+    "Where visitors can stay and eat: no accommodation or restaurant here has been confirmed with its owner.",
+    "Entry rules for your nationality: they differ by passport. Check with your government's travel advice and the Kiribati authorities."
   ],
   "image": null
 }

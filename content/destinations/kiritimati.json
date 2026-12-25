@@ -4,14 +4,20 @@
   "order": 5,
   "name": "Kiritimati (Christmas Island)",
   "region": "Line Islands",
-  "introduction": "Kiritimati, also known as Christmas Island, is one of the largest coral atolls on Earth by land area and sits far from South Tarawa in the Line Islands, closer to Hawai'i than to the Gilbert Islands group. It is internationally known among anglers for its flats fishing and among birders for its seabird colonies.",
-  "geography": "Kiritimati's land area is dominated by a vast lagoon system and extensive flats, with the main settlement of London serving as the island's hub.",
-  "practicalNotes": "Kiritimati has its own international and domestic air links, separate from the Gilbert Islands' internal network, given the distance involved. Confirm current flight routing — including whether travel connects via Tarawa, Fiji, or another hub — directly with an airline before planning a visit.",
-  "suggestedExperienceSlugs": [],
+  "introduction": "Kiritimati, also called Christmas Island, is one of the largest coral atolls in the world by land area and makes up more than 70% of all the land in Kiribati. It lies far to the east, about 2,160 kilometres south of Honolulu, in Kiribati's most advanced time zone (UTC+14), so it is among the first inhabited places on Earth to see each new day. It is best known for saltwater fly fishing on its shallow flats, and for its seabirds. The island was also the site of British nuclear tests in the late 1950s and a US series in 1962.",
+  "geography": "Kiritimati has about 312 square kilometres of land around lagoons of roughly the same area. The highest point is only about 13 metres above sea level. The lagoon opens to the sea in the northwest, through the Burgle Channel, and the southeast turns into tidal flats, salt pans and brine ponds. The island is dry for the equator, averaging about 870 millimetres of rain a year, with severe droughts in some years and heavy rain in El Niño years. Temperatures stay between about 24 and 30 degrees Celsius. About 7,400 people lived here at the 2020 census, the fastest-growing population in Kiribati. The whole island is a wildlife sanctuary, with access to five especially sensitive areas restricted.",
+  "practicalNotes": "Cassidy International Airport serves the island, with flights from Honolulu and Tarawa reported in the past; confirm the current routes and schedule. Most visitors come for fishing on organised packages that include lodging. Mobile data is limited: 3G towers were reported in 2025, after years of slow satellite internet. Medical help is limited and non-basic treatment usually means evacuation, so travel insurance that covers air ambulance is essential. Bring sun protection, and respect the wildlife sanctuary rules.",
+  "suggestedExperienceSlugs": [
+    "kiritimati-fly-fishing",
+    "kiritimati-birdwatching"
+  ],
   "nearbyDestinationSlugs": [],
   "needsVerification": [
-    "Current international and domestic flight routes serving Kiritimati.",
-    "Up-to-date list of licensed fishing lodges and tour operators."
+    "Current flights to Kiritimati (airline, route and frequency) and the cost of getting there.",
+    "Which lodges and guesthouses are open, and what is included in their packages.",
+    "Which parts of the island are closed, which can be visited, and who can authorise a visit.",
+    "Best months for fishing, birdwatching and surf, from a current local source.",
+    "Current medical facilities on the island."
   ],
   "image": null
 }

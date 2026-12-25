@@ -2,13 +2,19 @@
   "id": "a3",
   "slug": "south-tarawa-neighbourhood-guide",
   "order": 3,
-  "title": "A neighbourhood guide to South Tarawa",
+  "title": "South Tarawa: a neighbourhood-by-neighbourhood guide",
   "category": "destination-guides",
-  "summary": "A sample destination-guide article outlining South Tarawa's main areas at a high level.",
+  "summary": "From Betio in the west to Bonriki and Tanaea in the east: what each part of South Tarawa is, and what to know before you get around.",
   "body": [
-    "This sample article is a placeholder for a proper neighbourhood-by-neighbourhood guide to South Tarawa, from Betio to Bonriki.",
-    "A complete version would describe each area's character and practical role (for example, Betio as a port town, Bairiki as a government and commercial centre) based on verified, current information."
+    "South Tarawa is not one town but a long string of islets joined by causeways and a single main road, from Betio in the west to Bonriki and Tanaea in the northeast. It is about 450 metres wide on average and mostly under three metres above sea level. More than half of Kiribati's people live here, and it feels like one continuous settlement.",
+    "Betio, in the far west, is the largest town and the country's port, and the High Court is here. It is also where the Battle of Tarawa was fought in November 1943, and wartime relics are still visible. See our guide to the Betio battlefield.",
+    "Bairiki is the seat of government: State House, the ministries and the foreign embassies and high commissions are here, and so is the National Stadium. Next to the causeway to Betio, it is a convenient base for the government offices and some of the capital's accommodation.",
+    "Teaoraereke has the University of the South Pacific campus and the base of the Roman Catholic diocese. Ambo has the House of Assembly, known as the Maneaba ni Maungatabu. Nawerewere has the main hospital, Tungaru Central Hospital. Bikenibeu is another of the larger centres, with schools, shops and services.",
+    "At the eastern end, Bonriki has the international airport and one of the two protected freshwater reserves that supply most of South Tarawa's water. Tanaea is at the north-eastern end of the road, and the road continues across the bridge at Buota into North Tarawa.",
+    "Getting around: minibuses run along the main road and can be overloaded, and the road is in poor condition, though driving standards are reasonable according to the UK government. Taxis and rental options exist but should be confirmed locally. Pay in cash: ATMs are at Bank of Kiribati and ANZ branches in Betio, Bairiki and Bikenibeu, and few places take cards.",
+    "Water and the environment: freshwater is scarce, supplied only for limited hours in many villages, and sanitation is under strain because the population is crowded onto a narrow strip of land. The lagoon along South Tarawa is highly polluted and should not be used for swimming, and the UK government advises against eating local shellfish or lagoon fish. Stray dogs are common, especially on beaches.",
+    "Sources: Wikipedia articles 'South Tarawa', 'Betio', 'Kiribati'; UK government foreign travel advice for Kiribati (updated 2 December 2026); New Zealand Ministry of Foreign Affairs and Trade SafeTravel page for Kiribati. Facts such as water supply hours and bus routes change, so check locally."
   ],
-  "publishedStatus": "sample",
+  "publishedStatus": "unpublished",
   "image": null
 }
