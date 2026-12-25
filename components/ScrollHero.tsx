@@ -20,8 +20,8 @@ import {
  * to load, the still image stays and the captions still change.
  *
  * The film is made from photographs supplied by the owner (see
- * tools/hero-film/encode-footage.sh). Their credits are shown once confirmed
- * in lib/config.ts → heroFootage; until then a draft notice is shown.
+ * tools/hero-film/encode-footage.sh). The owner has confirmed permission
+ * (lib/config.ts → heroFootage); a credit line is shown if one is set.
  */
 
 // Served from /media/video/ so functions/media/video/[[path]].ts can add the
@@ -53,11 +53,11 @@ const chapters = [
   },
 ] as const;
 
-// Credit line under the film. Real credits once confirmed; until then an
-// honest draft notice, shown only while dev notices are on (not at launch).
+// Credit line under the film: the credit if there is one. If permission has
+// not been confirmed, an honest draft notice (only while dev notices are on).
 const footageNote = siteConfig.heroFootage.credit
   ? `Hero photographs: ${siteConfig.heroFootage.credit}`
-  : showDevNotices
+  : !siteConfig.heroFootage.cleared && showDevNotices
     ? "Draft hero footage — photo credits and licences to be confirmed."
     : null;
 

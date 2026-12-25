@@ -53,16 +53,13 @@ test.describe("home hero", () => {
     await expect(page.locator("section#after-hero")).toBeInViewport();
   });
 
-  test("is honest that the film's photo credits are still to be confirmed", async ({
+  test("shows no draft notice once permission is confirmed, and never calls the film artwork", async ({
     page,
   }) => {
     await page.goto("/");
-    await expect(
-      page.getByText(
-        "Draft hero footage — photo credits and licences to be confirmed.",
-      ),
-    ).toBeVisible();
-    // The film is photographs now, so it must not claim to be artwork.
+    // heroFootage.cleared is true in lib/config.ts, and no credit is set.
+    await expect(page.getByText(/Draft hero footage/i)).toHaveCount(0);
+    // The film is photographs, so it must not claim to be generated artwork.
     await expect(page.getByText(/generated artwork/i)).toHaveCount(0);
   });
 });

@@ -3,12 +3,11 @@
 The Home page opens with a short film that plays as the visitor scrolls
 (`components/ScrollHero.tsx`).
 
-**What is live now:** the owner's draft footage (`kiribati-hero-draft.mp4`), a
-slideshow of three photographs of real people. It is encoded by
-`encode-footage.sh`. Its photo credits, licences and the consent of the people
-shown are **not yet confirmed**, so the page says so and the launch check
-(`npm run check-launch`) fails until `heroFootage.cleared` is `true` in
-`lib/config.ts`.
+**What the page uses now:** the owner's footage (`kiribati-hero-draft.mp4`), a
+slideshow of three photographs of real people, encoded by `encode-footage.sh`.
+On 2026-12-25 the owner confirmed they have permission to use the photos, so
+`heroFootage.cleared` is `true` in `lib/config.ts`. No credit line was given.
+If a photographer or licence needs one, add it as described below.
 
 Files the page uses:
 
@@ -32,12 +31,16 @@ dissolving back to the first) and cuts a phone version that follows the subject
 in each photograph. The crop positions at the top of the script are specific to
 that footage; edit `CROP_X` for other footage.
 
-## Confirm the photos, then clear the notice
+## Credits, and switching the warning back on
 
-1. For each of the three photographs, record who took it, the licence or
-   permission, and that the people shown (including the children) agreed.
-2. In `lib/config.ts`, set `heroFootage.cleared` to `true` and put the credit
-   line in `heroFootage.credit`. It is shown under the film.
+- To show a credit under the film, put the line in `heroFootage.credit` in
+  `lib/config.ts` (it appears as "Hero photographs: …").
+- Keep a record of who took each photograph, the licence or permission, and
+  that the people shown (including the children) agreed.
+- To use different footage that is not yet cleared, set `heroFootage.cleared`
+  to `false`. The page then shows "Draft hero footage — photo credits and
+  licences to be confirmed." and `npm run check-launch` fails until it is
+  `true` again.
 
 ## Other footage
 

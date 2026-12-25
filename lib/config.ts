@@ -41,12 +41,13 @@ export const siteConfig = {
   submissionEmailIsPlaceholder: false,
 
   // The Home page hero film is made from three photographs of real people
-  // (supplied by the owner as a draft). Before launch, confirm who took each
-  // photo, that it may be used, and that the people shown agreed. Then set
-  // `cleared: true` and put the credit line in `credit`; it is shown under
-  // the film. Until then the page says the credits are still to be confirmed.
+  // supplied by the owner. On 2026-12-25 the owner confirmed they have
+  // permission to use them, so `cleared` is true. No credit line was given;
+  // if a photographer or licence requires one, put it in `credit` and it is
+  // shown under the film. Set `cleared` back to false to show the "credits to
+  // be confirmed" notice and block launch again.
   heroFootage: {
-    cleared: false,
+    cleared: true,
     credit: null as string | null,
   },
 
