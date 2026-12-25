@@ -8,9 +8,10 @@ import { articleSchema } from "@/lib/jsonld";
 import { articles, getArticleBySlug } from "@/data/articles";
 import { articleCategoryLabels } from "@/lib/labels";
 import { noIndexUnless } from "@/lib/seo";
+import { slugParams } from "@/lib/staticParams";
 
 export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+  return slugParams(articles);
 }
 
 export async function generateMetadata({
@@ -20,7 +21,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-  if (!article) return {};
+  // The placeholder page for "no public articles" must stay out of search.
+  if (!article) return { robots: { index: false, follow: false } };
   return {
     title: article.title,
     description: article.summary,

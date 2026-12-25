@@ -1,0 +1,18 @@
+{
+  "id": "d6",
+  "slug": "phoenix-islands",
+  "order": 6,
+  "name": "Phoenix Islands Protected Area",
+  "region": "Phoenix Islands",
+  "introduction": "The Phoenix Islands are eight remote atolls and coral islands in the middle of the Pacific. They are protected as the Phoenix Islands Protected Area, which covers about 408,250 square kilometres of ocean. UNESCO inscribed it as a World Heritage Site in 2010 and describes it as the largest marine protected area in the Pacific. It is known for its coral reefs and largely intact ocean wildlife. This is a place to learn about rather than a normal holiday stop.",
+  "geography": "The islands lie about 1,800 kilometres southeast of the Gilbert Islands. Together they hold very little land: most of the protected area is open ocean and reef. The Phoenix and Line Islands are the Polynesian part of Kiribati, and 12 of Kiribati's islands, all of them in these two groups, have no permanent population.",
+  "practicalNotes": "The islands are very remote and are not set up for casual visits. This guide does not know of any regular public transport or visitor services there. If you hope to visit, ask the Kiribati authorities and specialist operators well in advance what is permitted, and expect to travel only on an organised expedition. Be aware that the protection rules have been the subject of change: UNESCO has publicly expressed concern about the lifting of no-take fishing zones, so check current rules.",
+  "suggestedExperienceSlugs": [],
+  "nearbyDestinationSlugs": [],
+  "needsVerification": [
+    "Whether, and how, visitors can currently reach any of the Phoenix Islands.",
+    "The current protection status and fishing rules for the protected area.",
+    "The exact number of islands and the total land area, from an official source."
+  ],
+  "image": null
+}
