@@ -1,34 +1,34 @@
 # LIVE handoff: Discover Kiribati
-Updated 2026-12-25. main = 05dc587 (PRs #1-#5 merged). Branch claude/scroll-hero, PR #6 (draft) -> main, subscribed. CI `verify` GREEN on head 0cc26aa, mergeable clean. Awaiting user ok to merge.
+Updated 2026-12-25. main = 3bf4377 (PRs #1-#6 merged; hero film LIVE). Branch claude/video-range-requests, PR #7 (draft) -> main, subscribed. Awaiting CI + user ok to merge.
 
 ## Goal
-Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise) from demo to launchable. Site LIVE. Current work: apply user's "10K Websites" cinematic scroll-hero style, then research+write content (businesses, destinations, experiences, journal articles) in that order.
+Take Next.js 16 static site (tourism magazine + directory, MainKT Enterprise) from demo to launchable. Site LIVE. Current work: finish scroll-hero (iPhone range-request fix), then research+write content in order: businesses, destinations, experiences, journal articles.
 
 ## Next steps
-1. WAITING on user: "merge PR #6?" (asked twice, no answer yet). Do NOT merge without explicit yes ("Merge when green" = yes). Procedure: POST pulls/6/ccr/ready_for_review, PUT pulls/6/merge (merge_method=merge, pin head sha), unsubscribe.
-2. After merge user checks https://discover-kiribati-site.pages.dev/ on a real phone (iPhone Safari scrubbing NOT verified by me) and says if it looks as pictured. Their word = done.
-3. Then content phase (confirm sources with user first): research real, verifiable facts only; unverified -> "needs verification"; never invent phones/emails/prices/hours. Content in content/<collection>/<slug>.json (Zod-validated, scripts/validate-content.ts). Network allowlisted: web research may be limited, say so; may ask user to paste real reviews/facts.
-4. Still open: user retest of /admin/ CMS login (real sign-in + save unverified); owner-side items (domain, contact emails in lib/config.ts, remove unused CF token secret, delete Netlify preview project, business form endpoint, Gilbertese i18n, image pipeline). Don't start unasked.
+1. PR #7 (video byte-range fix): check CI. User asked "merge PR #7 once CI is green?" (no answer yet). Do NOT merge without explicit yes ("Merge when green" = yes). Procedure: POST pulls/7/ccr/ready_for_review, PUT pulls/7/merge (merge_method=merge, pin head sha), unsubscribe.
+2. After merge: wait ~1 min, test LIVE range request: curl -s -D - -o /dev/null -H "Range: bytes=1000-1099" https://discover-kiribati-site.pages.dev/media/video/hero-1280.mp4 -> expect 206 + Content-Range. Tell user.
+3. User checks live site on real iPhone (Safari scrubbing NOT verified by me) and says if it looks as pictured. Their word = done.
+4. Then content phase (confirm sources first): real verifiable facts only; unverified -> "needs verification"; never invent phones/emails/prices/hours. Content: content/<collection>/<slug>.json (Zod, scripts/validate-content.ts). Network allowlisted: research may be limited, say so; may ask user to paste real reviews/facts.
+5. Still open: user retest of /admin/ CMS login (real sign-in + save unverified); owner-side items (domain, contact emails lib/config.ts, remove unused CF token secret, delete Netlify preview, business form endpoint, Gilbertese i18n, image pipeline). Don't start unasked.
 
 ## State
-- LIVE https://discover-kiribati-site.pages.dev (CF Pages project discover-kiribati-site, prod branch main, rebuild ~1-2 min).
-- CLAUDE.md in repo root: user's standing rule, ALWAYS give numbered steps + exact links; never ask for secrets in chat.
-- Brief approved via "Choose best for me": Discover Kiribati only (uploaded MASTER_PROMPT was for MainKT corp site, not used); keep Next.js; ocean blues + sand; one CTA "Explore the Islands"; AI-generated imagery labelled; no contact form until real email+Turnstile key.
-- Hero: components/ScrollHero.tsx, lib/scrollHero.ts, public/media (hero-1280.mp4 4.9MB, hero-portrait.mp4 2.6MB, stills), tools/hero-film (scene.js + render.mjs + README). Measured: Lighthouse home perf 96 a11y 96 best 100 seo 100, CLS 0.063; 36 unit + 14 e2e pass.
-- ffmpeg installed in container (apt). Handoff offer at 400k ctx: user chose "Keep going".
+- LIVE https://discover-kiribati-site.pages.dev (CF Pages project discover-kiribati-site, prod main, rebuild ~1-2 min). Hero files live; stills at /media/, videos currently at /media/hero-*.mp4 on main, move to /media/video/ in PR #7.
+- CLAUDE.md in repo root: user's standing rule, ALWAYS numbered steps + exact links; never ask for secrets in chat.
+- Brief approved ("Choose best for me"): Discover Kiribati only; keep Next.js; ocean blues+sand; one CTA "Explore the Islands"; imagery labelled generated; no contact form until real email+Turnstile key.
+- Hero code: components/ScrollHero.tsx, lib/scrollHero.ts, tools/hero-film (scene.js drawn in code, render.mjs, README). Home Lighthouse perf 96 a11y 96 best 100 seo 100, CLS 0.063.
+- PR #7: functions/media/video/[[path]].ts + lib/byteRange.ts (+7 tests); 43 unit + 14 e2e pass; verified under wrangler pages dev (206, byte-identical slice, 416, HEAD, 404).
 
 ## Decisions + why
-- Everygen (connected video app) had 0 credits/no plan ($24/mo Starter); no free text-to-video connector found. User chose "Build it for me": film is stylised generated artwork, not photo; page says so.
-- First version CLS 0.65 (hero grew after video loaded): fixed by reserving 380vh from first paint, CSS-only reduced-motion/no-JS fallback, video loads after window load.
-- Portrait film separate (cropped wide film was blurry on phones). Anchor id after-hero (home-search belongs to the search input).
+- Why PR #7: live CF Pages ignores Range (returned 200 full, no Accept-Ranges). iPhone Safari needs 206 to play video; desktop fine. Fix in a Pages Function, videos moved to /media/video/ so function skips images.
+- Everygen had 0 credits; no free text-to-video connector; user chose "Build it for me": stylised generated artwork, page says so.
+- CLS 0.65 first version fixed by reserving 380vh, CSS-only reduced-motion/no-JS fallback, video loads after window load. Separate portrait film (cropping was blurry).
 - Merges only on explicit user ask; merge commits pinned to head sha.
 
 ## Gotchas
 - Node fetch ignores proxy: NODE_USE_ENV_PROXY=1. Never disable TLS/unset HTTPS_PROXY.
-- Hooks: Bash <=10 separators/500 chars/no inline node: use scratchpad scripts (/tmp/claude-0/s/410074894301/scratchpad/hero) + git commit -F. Stop hook wants LIVE.md committed alone.
-- gh porcelain blocked; use gh api. New container: npm ci; ffmpeg may need reinstall.
-- Pre-existing, untouched: colour contrast on older Home labels; Explore page CLS 0.386.
+- Hooks: Bash <=10 separators/500 chars/no inline node: scratchpad scripts (/tmp/claude-0/s/410074894301/scratchpad/hero) + git commit -F. Stop hook wants LIVE.md committed alone.
+- gh porcelain blocked; use gh api. New container: npm ci; ffmpeg via apt.
+- Pre-existing, untouched: contrast on older Home labels; Explore page CLS 0.386.
 
 ## Open questions
-- Merge PR #6? Does hero look right on user's phone?
-- Does CMS login work? Real domain? Real footage later (tools/hero-film/README explains swap).
+- Merge PR #7? Does hero play on user's iPhone? CMS login ok? Real domain?

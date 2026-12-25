@@ -4,12 +4,12 @@ The Home page opens with a short film that plays as the visitor scrolls
 (`components/ScrollHero.tsx`). The film is **generated artwork**, drawn in code
 (`scene.js`), not a photograph, and the page says so.
 
-Files it produces, in `public/media/`:
+Files it produces:
 
 | File | Used for |
 | --- | --- |
-| `hero-1280.mp4` | Desktop and tablet-landscape film (1280×720, 15 s) |
-| `hero-portrait.mp4` | Phones and portrait tablets (540×960, 15 s) |
+| `public/media/video/hero-1280.mp4` | Desktop and tablet-landscape film (1280×720, 15 s) |
+| `public/media/video/hero-portrait.mp4` | Phones and portrait tablets (540×960, 15 s) |
 | `hero-start*.jpg` | First frame, shown while the film loads |
 | `hero-still*.jpg` | Brighter frame, shown to visitors who prefer reduced motion |
 

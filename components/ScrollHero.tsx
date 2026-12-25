@@ -22,8 +22,10 @@ import {
  * the page says so.
  */
 
-const DESKTOP_SRC = "/media/hero-1280.mp4";
-const MOBILE_SRC = "/media/hero-portrait.mp4";
+// Served from /media/video/ so functions/media/video/[[path]].ts can add the
+// byte-range support that iPhone Safari needs to play them.
+const DESKTOP_SRC = "/media/video/hero-1280.mp4";
+const MOBILE_SRC = "/media/video/hero-portrait.mp4";
 const HEADER_HEIGHT = 64; // matches the sticky header (h-16)
 
 const chapters = [

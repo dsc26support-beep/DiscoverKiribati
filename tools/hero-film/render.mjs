@@ -42,7 +42,10 @@ const formats = [
   },
 ];
 
-mkdirSync(out, { recursive: true });
+// Videos live in their own folder so functions/media/video/[[path]].ts can
+// add byte-range support (iPhone Safari needs it). Stills stay in public/media/.
+const videoOut = join(out, "video");
+mkdirSync(videoOut, { recursive: true });
 rmSync(framesRoot, { recursive: true, force: true });
 
 const browser = await chromium.launch({
@@ -111,7 +114,7 @@ for (const format of formats) {
       "-i",
       join(frames, "f%04d.jpg"),
       ...encode,
-      join(out, format.file),
+      join(videoOut, format.file),
     ],
     { stdio: "inherit" },
   );
@@ -120,5 +123,5 @@ for (const format of formats) {
 await browser.close();
 rmSync(framesRoot, { recursive: true, force: true });
 console.log(
-  "Done: public/media/ (hero-1280.mp4, hero-portrait.mp4 and stills)",
+  "Done: public/media/video/ (hero-1280.mp4, hero-portrait.mp4) and public/media/ stills",
 );
