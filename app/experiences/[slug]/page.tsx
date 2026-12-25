@@ -84,7 +84,7 @@ export default async function ExperienceDetailPage({
           <aside className="space-y-6">
             {experience.safetyNotes && (
               <div className="rounded-xl border border-coral/30 bg-coral/5 p-5">
-                <h2 className="label-caps text-coral">Safety &amp; practical notes</h2>
+                <h2 className="label-caps text-coral-deep">Safety &amp; practical notes</h2>
                 <p className="mt-2 text-sm text-charcoal/80">{experience.safetyNotes}</p>
               </div>
             )}

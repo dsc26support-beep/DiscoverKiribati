@@ -17,6 +17,14 @@ import EmptyState from "@/components/EmptyState";
 
 const categories = Object.keys(categoryLabels) as BusinessCategory[];
 
+function getIslands(businesses: Business[]) {
+  return Array.from(new Set(businesses.map((b) => b.island))).sort();
+}
+
+/**
+ * The live directory. Reads the address bar, so on a static export it can only
+ * render in the browser. Until then the page shows ExploreDirectoryFallback.
+ */
 export default function ExploreDirectory({
   businesses,
 }: {
@@ -24,23 +32,12 @@ export default function ExploreDirectory({
 }) {
   const searchParams = useSearchParams();
 
-  const islands = useMemo(
-    () => Array.from(new Set(businesses.map((b) => b.island))).sort(),
-    [businesses],
-  );
+  const islands = useMemo(() => getIslands(businesses), [businesses]);
 
   // Filters start from the URL so a shared link reproduces the same view.
   const [filters, setFilters] = useState<ExploreFilters>(() =>
     parseFilters(searchParams, islands),
   );
-  const { query, category, island } = filters;
-
-  const results = useMemo(
-    () => filterBusinesses(businesses, filters),
-    [businesses, filters],
-  );
-
-  const hasActiveFilters = anyFilterActive(filters);
 
   // Every change also rewrites the address bar (replace, not push, so the
   // back button still leaves the page rather than stepping through keystrokes).
@@ -52,6 +49,52 @@ export default function ExploreDirectory({
       `${window.location.pathname}${buildQueryString(next)}`,
     );
   }
+
+  return (
+    <ExploreView businesses={businesses} filters={filters} onChange={update} />
+  );
+}
+
+/**
+ * What the static page ships before the browser takes over: the same controls
+ * and the full, unfiltered list. It is identical to the live view with no
+ * filters, so nothing moves when the live directory replaces it (this was a
+ * 0.386 layout shift when the fallback was a one-line "Loading" message), and
+ * the listings are in the page for search engines and for visitors without
+ * JavaScript.
+ */
+export function ExploreDirectoryFallback({
+  businesses,
+}: {
+  businesses: Business[];
+}) {
+  return (
+    <ExploreView
+      businesses={businesses}
+      filters={defaultFilters}
+      onChange={() => {}}
+    />
+  );
+}
+
+function ExploreView({
+  businesses,
+  filters,
+  onChange: update,
+}: {
+  businesses: Business[];
+  filters: ExploreFilters;
+  onChange: (next: ExploreFilters) => void;
+}) {
+  const islands = useMemo(() => getIslands(businesses), [businesses]);
+  const { query, category, island } = filters;
+
+  const results = useMemo(
+    () => filterBusinesses(businesses, filters),
+    [businesses, filters],
+  );
+
+  const hasActiveFilters = anyFilterActive(filters);
 
   function clearFilters() {
     update(defaultFilters);
@@ -115,7 +158,7 @@ export default function ExploreDirectory({
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded-full border border-grey/30 px-4 py-3 text-sm font-semibold text-charcoal hover:border-coral hover:text-coral"
+            className="rounded-full border border-grey/30 px-4 py-3 text-sm font-semibold text-charcoal hover:border-coral hover:text-coral-deep"
           >
             Clear filters
           </button>
@@ -125,6 +168,9 @@ export default function ExploreDirectory({
       <p className="mt-4 text-sm text-grey" role="status">
         {results.length} {results.length === 1 ? "listing" : "listings"} found
       </p>
+
+      {/* Keeps the heading order valid (h1 > h2 > the h3 on each card). */}
+      <h2 className="sr-only">Directory listings</h2>
 
       {results.length === 0 ? (
         <div className="mt-6">

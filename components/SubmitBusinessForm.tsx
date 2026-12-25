@@ -82,7 +82,7 @@ export default function SubmitBusinessForm() {
     <div>
       {showDevNotices && siteConfig.submissionEmailIsPlaceholder && (
         <div className="mb-6 rounded-xl border border-coral/30 bg-coral/5 p-4 text-sm text-charcoal/85">
-          <p className="font-semibold text-coral">Setup note (development placeholder)</p>
+          <p className="font-semibold text-coral-deep">Setup note (development placeholder)</p>
           <p className="mt-1">
             The submission email address is a placeholder (
             <code>{siteConfig.submissionEmail}</code>). Replace it in
@@ -255,7 +255,7 @@ export default function SubmitBusinessForm() {
         </p>
 
         {touched && !requiredFilled && (
-          <p className="text-sm font-medium text-coral" role="alert">
+          <p className="text-sm font-medium text-coral-deep" role="alert">
             Please fill in all required fields and agree to both checkboxes
             before continuing.
           </p>
@@ -285,7 +285,7 @@ function Field({
     <label className="block">
       <span className="text-sm font-semibold text-charcoal">
         {label}
-        {required && <span className="text-coral"> *</span>}
+        {required && <span className="text-coral-deep"> *</span>}
       </span>
       <div className="mt-1.5">{children}</div>
     </label>

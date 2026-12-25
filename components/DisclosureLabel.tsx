@@ -1,12 +1,19 @@
-type Kind = "demo" | "sample" | "sponsored" | "mwakete" | "unverified" | "pending" | "supplied";
+type Kind =
+  | "demo"
+  | "sample"
+  | "sponsored"
+  | "mwakete"
+  | "unverified"
+  | "pending"
+  | "supplied";
 
 const styles: Record<Kind, string> = {
   demo: "bg-grey/15 text-charcoal",
   sample: "bg-grey/15 text-charcoal",
-  sponsored: "bg-coral/15 text-coral",
+  sponsored: "bg-coral/15 text-coral-deep",
   mwakete: "bg-lagoon/15 text-lagoon",
-  unverified: "bg-grey/15 text-grey",
-  pending: "bg-grey/15 text-grey",
+  unverified: "bg-grey/15 text-charcoal",
+  pending: "bg-grey/15 text-charcoal",
   supplied: "bg-lagoon/10 text-lagoon",
 };
 

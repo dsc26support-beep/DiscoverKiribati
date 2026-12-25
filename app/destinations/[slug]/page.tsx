@@ -103,7 +103,7 @@ export default async function DestinationDetailPage({
 
           <aside className="space-y-6">
             <div className="rounded-xl border border-coral/30 bg-coral/5 p-5">
-              <h2 className="label-caps text-coral">To be verified before publishing</h2>
+              <h2 className="label-caps text-coral-deep">To be verified before publishing</h2>
               <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-charcoal/80">
                 {destination.needsVerification.map((item) => (
                   <li key={item}>{item}</li>
