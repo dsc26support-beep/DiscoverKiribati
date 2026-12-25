@@ -172,7 +172,7 @@ Every image slot currently renders `components/PlaceholderImage.tsx` (a labelled
 | Placeholder | Where | What to do |
 |---|---|---|
 | `productionDomain` | `lib/config.ts` | Set the real domain once known |
-| `contact.email`, `submissionEmail` | `lib/config.ts` | Replace with real, monitored inboxes |
+| `contact.email`, `submissionEmail` | `lib/config.ts` | Set to the owner's official address, `admin@mwakete.com`. Make sure someone monitors that inbox. A listings-specific address can replace `submissionEmail` later |
 | All business records | `content/businesses/` | `listingStatus: "demo"` — replace with real, consented listings |
 | All experiences | `content/experiences/` | `isSample: true` — replace with real, fact-checked content |
 | All journal articles | `content/articles/` | `publishedStatus: "sample"` — replace with real, fact-checked writing |

@@ -23,13 +23,12 @@ export const siteConfig = {
 
   mwaketeUrl: "https://mwakete.com/",
 
-  // Contact details. These are intentionally unset placeholders — do NOT
-  // invent a real address, phone number or email. Replace them in this file
-  // once the business owner supplies real, working contact details.
+  // Contact details. Never invent a real address, phone number or email: only
+  // use details the business owner has supplied.
   contact: {
-    // PLACEHOLDER — replace with a real monitored inbox before launch.
-    email: "hello@discoverkiribati.example",
-    emailIsPlaceholder: true,
+    // Official email, supplied by the owner (MainKT Enterprise).
+    email: "admin@mwakete.com",
+    emailIsPlaceholder: false,
     // PLACEHOLDER — optional. Leave null if there is no public phone line.
     phone: null as string | null,
     location: "Betio, Tarawa, Kiribati",
@@ -37,8 +36,9 @@ export const siteConfig = {
 
   // Business submissions are received by email (mailto link) until a tested
   // backend/form provider is connected. See app/submit-business/page.tsx.
-  submissionEmail: "listings@discoverkiribati.example",
-  submissionEmailIsPlaceholder: true,
+  // The owner supplied one official address for the whole site.
+  submissionEmail: "admin@mwakete.com",
+  submissionEmailIsPlaceholder: false,
 
   social: {
     // PLACEHOLDER — add real social links when accounts exist.
