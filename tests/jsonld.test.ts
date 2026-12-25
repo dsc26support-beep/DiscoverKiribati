@@ -48,7 +48,7 @@ const article: Article = {
 };
 
 describe("siteSchemas", () => {
-  it("never includes the placeholder contact email", () => {
+  it("does not put the site contact email in structured data", () => {
     expect(JSON.stringify(siteSchemas())).not.toContain(
       siteConfig.contact.email,
     );
