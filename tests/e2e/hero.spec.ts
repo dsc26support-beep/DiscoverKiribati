@@ -53,11 +53,17 @@ test.describe("home hero", () => {
     await expect(page.locator("section#after-hero")).toBeInViewport();
   });
 
-  test("says the film is generated artwork", async ({ page }) => {
+  test("is honest that the film's photo credits are still to be confirmed", async ({
+    page,
+  }) => {
     await page.goto("/");
     await expect(
-      page.getByText("Illustrated film — generated artwork, not a photograph."),
+      page.getByText(
+        "Draft hero footage — photo credits and licences to be confirmed.",
+      ),
     ).toBeVisible();
+    // The film is photographs now, so it must not claim to be artwork.
+    await expect(page.getByText(/generated artwork/i)).toHaveCount(0);
   });
 });
 

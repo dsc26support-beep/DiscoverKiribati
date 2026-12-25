@@ -40,6 +40,16 @@ export const siteConfig = {
   submissionEmail: "admin@mwakete.com",
   submissionEmailIsPlaceholder: false,
 
+  // The Home page hero film is made from three photographs of real people
+  // (supplied by the owner as a draft). Before launch, confirm who took each
+  // photo, that it may be used, and that the people shown agreed. Then set
+  // `cleared: true` and put the credit line in `credit`; it is shown under
+  // the film. Until then the page says the credits are still to be confirmed.
+  heroFootage: {
+    cleared: false,
+    credit: null as string | null,
+  },
+
   social: {
     // PLACEHOLDER — add real social links when accounts exist.
     facebook: null as string | null,
