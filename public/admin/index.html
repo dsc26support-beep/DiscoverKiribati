@@ -8,9 +8,15 @@
   </head>
   <body>
     <script src="/admin/cms-config.js"></script>
+    <!-- Decap starts itself when its script loads. We start it ourselves with
+         the config below, so turn the automatic start off first (starting it
+         twice crashes the editor). -->
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
     <script src="https://unpkg.com/decap-cms@3.17.1/dist/decap-cms.js"></script>
     <script>
-      CMS.init({ config: window.CMS_CONFIG });
+      CMS.init({ config: window.KIRIBATI_CMS_CONFIG });
     </script>
   </body>
 </html>
