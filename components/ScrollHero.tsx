@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
+import { showDevNotices, siteConfig } from "@/lib/config";
 import {
   activeChapter,
   chapterOpacity,
@@ -18,8 +19,9 @@ import {
  * still image and the first caption, handled in CSS alone. If the video fails
  * to load, the still image stays and the captions still change.
  *
- * The film is generated artwork (see tools/hero-film), not a photograph, and
- * the page says so.
+ * The film is made from photographs supplied by the owner (see
+ * tools/hero-film/encode-footage.sh). The owner has confirmed permission
+ * (lib/config.ts → heroFootage); a credit line is shown if one is set.
  */
 
 // Served from /media/video/ so functions/media/video/[[path]].ts can add the
@@ -36,8 +38,8 @@ const chapters = [
   },
   {
     eyebrow: "The islands",
-    title: "Atolls and lagoons across the open Pacific",
-    body: "Low coral islands ring clear lagoons, scattered across thousands of kilometres of ocean.",
+    title: "Life shaped by the ocean",
+    body: "Across the atolls, fishing and the sea are part of everyday life.",
   },
   {
     eyebrow: "The people and places",
@@ -50,6 +52,14 @@ const chapters = [
     body: "Begin with the islands, then build a trip around what you want to see and do.",
   },
 ] as const;
+
+// Credit line under the film: the credit if there is one. If permission has
+// not been confirmed, an honest draft notice (only while dev notices are on).
+const footageNote = siteConfig.heroFootage.credit
+  ? `Hero photographs: ${siteConfig.heroFootage.credit}`
+  : !siteConfig.heroFootage.cleared && showDevNotices
+    ? "Draft hero footage — photo credits and licences to be confirmed."
+    : null;
 
 // Without JavaScript nothing can scrub the film, so collapse to one screen.
 const noScriptCss = `[data-hero]{height:auto!important}[data-hero-frame]{position:relative!important;height:auto!important;min-height:min(40rem,calc(100svh - 4rem))}[data-hero-extra],[data-hero-cue]{display:none!important}`;
@@ -269,11 +279,11 @@ export default function ScrollHero() {
         </div>
 
         <div className="container-wide absolute inset-x-0 bottom-3 flex items-center justify-between gap-4 text-xs text-warm-white/75">
-          <p>Illustrated film — generated artwork, not a photograph.</p>
+          {footageNote && <p>{footageNote}</p>}
           <a
             href="#after-hero"
             data-hero-cue=""
-            className="shrink-0 whitespace-nowrap rounded px-2 py-1 text-warm-white/90 underline hover:text-warm-white motion-reduce:hidden"
+            className="ml-auto shrink-0 whitespace-nowrap rounded px-2 py-1 text-warm-white/90 underline hover:text-warm-white motion-reduce:hidden"
           >
             Skip intro
           </a>

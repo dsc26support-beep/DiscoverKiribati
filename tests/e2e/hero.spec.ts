@@ -53,11 +53,14 @@ test.describe("home hero", () => {
     await expect(page.locator("section#after-hero")).toBeInViewport();
   });
 
-  test("says the film is generated artwork", async ({ page }) => {
+  test("shows no draft notice once permission is confirmed, and never calls the film artwork", async ({
+    page,
+  }) => {
     await page.goto("/");
-    await expect(
-      page.getByText("Illustrated film — generated artwork, not a photograph."),
-    ).toBeVisible();
+    // heroFootage.cleared is true in lib/config.ts, and no credit is set.
+    await expect(page.getByText(/Draft hero footage/i)).toHaveCount(0);
+    // The film is photographs, so it must not claim to be generated artwork.
+    await expect(page.getByText(/generated artwork/i)).toHaveCount(0);
   });
 });
 
