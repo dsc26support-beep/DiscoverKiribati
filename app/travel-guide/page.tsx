@@ -74,7 +74,7 @@ export default function TravelGuidePage() {
               <h2 className="font-display text-xl text-ocean">{section.heading}</h2>
               <p className="mt-2 text-charcoal/85">{section.body}</p>
               {showDevNotices && section.verify && (
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-coral">
+                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-coral-deep">
                   Verify against a current, official source before publishing
                 </p>
               )}

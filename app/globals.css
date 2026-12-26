@@ -4,11 +4,14 @@
   /* Brand palette — see lib/config.ts and README "Brand identity" for the
      rationale. Adjust here to re-theme the whole site. */
   --color-ocean: #102d3a;
-  --color-lagoon: #167d82;
+  --color-lagoon: #11686c;
   --color-sand: #f5f0e6;
   --color-warm-white: #fffefa;
   --color-charcoal: #252b2e;
   --color-coral: #d98268;
+  /* Coral is too pale for text on light backgrounds (2.5:1). Use coral-deep
+     for coral-coloured text; keep coral for fills, borders and dark areas. */
+  --color-coral-deep: #9a462d;
   --color-grey: #6d7779;
 
   /* System font stacks — no third-party font requests, per the brand brief's

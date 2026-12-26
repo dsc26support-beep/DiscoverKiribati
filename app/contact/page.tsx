@@ -25,7 +25,7 @@ export default function ContactPage() {
         <div className="mt-6 rounded-xl border border-grey/15 p-6">
           {siteConfig.contact.emailIsPlaceholder ? (
             showDevNotices && (
-            <p className="text-sm text-coral">
+            <p className="text-sm text-coral-deep">
               <strong>Setup note:</strong> no real contact email has been
               configured yet. Replace{" "}
               <code className="rounded bg-sand px-1.5 py-0.5">

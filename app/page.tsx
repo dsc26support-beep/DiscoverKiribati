@@ -201,7 +201,7 @@ export default function HomePage() {
               className="aspect-[4/3] w-full rounded-2xl"
             />
             <div>
-              <p className="label-caps text-coral">Local business spotlight</p>
+              <p className="label-caps text-coral-deep">Local business spotlight</p>
               <h2
                 id="spotlight-heading"
                 className="mt-2 font-display text-2xl text-ocean"

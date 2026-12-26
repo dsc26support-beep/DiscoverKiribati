@@ -4,7 +4,7 @@ type Variant = "primary" | "secondary" | "outline";
 
 const variantStyles: Record<Variant, string> = {
   primary: "bg-ocean text-warm-white hover:bg-lagoon",
-  secondary: "bg-coral text-warm-white hover:brightness-95",
+  secondary: "bg-coral text-ocean hover:brightness-95",
   outline: "border border-warm-white text-warm-white hover:bg-warm-white/10",
 };
 

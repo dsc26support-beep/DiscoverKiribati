@@ -82,7 +82,7 @@ export default async function BusinessDetailPage({
 
             {business.affiliateUrl && (
               <div className="rounded-xl border border-coral/30 bg-coral/5 p-4 text-sm text-charcoal/85">
-                <p className="font-semibold text-coral">
+                <p className="font-semibold text-coral-deep">
                   Commercial disclosure
                 </p>
                 <p className="mt-1">

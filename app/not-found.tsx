@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="container-wide flex flex-col items-center justify-center py-24 text-center">
-      <p className="label-caps text-coral">404</p>
+      <p className="label-caps text-coral-deep">404</p>
       <h1 className="mt-3 font-display text-3xl text-ocean sm:text-4xl">
         We couldn&apos;t find that page
       </h1>
