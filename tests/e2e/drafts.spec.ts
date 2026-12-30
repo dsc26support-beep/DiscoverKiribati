@@ -20,12 +20,12 @@ test.describe("drafts and unpublished content are not public", () => {
     page,
   }) => {
     const missing = await page.goto(
-      "/journal/planning-a-first-trip-to-kiribati/",
+      "/journal/respectful-travel-in-kiribati/",
     );
     expect(missing?.status()).toBe(404);
     await page.goto("/journal/");
     await expect(
-      page.getByText("Planning a first trip to Kiribati"),
+      page.getByText("Respectful travel: customs and etiquette in Kiribati"),
     ).toHaveCount(0);
   });
 
@@ -52,6 +52,6 @@ test.describe("drafts and unpublished content are not public", () => {
   }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).not.toContain("fema-lodge");
-    expect(sitemap).not.toContain("planning-a-first-trip-to-kiribati");
+    expect(sitemap).not.toContain("respectful-travel-in-kiribati");
   });
 });
